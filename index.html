@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Министерство Жалоб — Государство «Зона 52»</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: linear-gradient(90deg, #1e293b, #0f172a); border-bottom: 3px solid #eab308; padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+  .badge52 { width: 54px; height: 54px; border-radius: 50%; background: #991b1b; border: 3px solid #eab308; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; color: #fde047; flex-shrink: 0; }
+  header h1 { margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; color: #fde047; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+  .container { max-width: 780px; width: 100%; margin: 28px auto; padding: 0 16px; flex: 1; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  .card h2 { margin-top: 0; color: #facc15; font-size: 22px; }
+  label { display: block; margin: 14px 0 6px; font-weight: 600; color: #cbd5e1; font-size: 14px; }
+  select, input, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 15px; outline: none; }
+  select:focus, input:focus, textarea:focus { border-color: #eab308; }
+  textarea { min-height: 110px; resize: vertical; }
+  .btn { width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #dc2626, #b91c1c); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .btn:hover { background: linear-gradient(90deg, #ef4444, #dc2626); }
+  .btn-sec { background: #334155; margin-top: 10px; }
+  .btn-sec:hover { background: #475569; }
+  .notice { background: rgba(234, 179, 8, 0.12); border-left: 4px solid #eab308; padding: 12px 14px; border-radius: 6px; font-size: 13px; color: #fef08a; margin-top: 16px; }
+  .hidden { display: none !important; }
+  .stamp-box { margin-top: 20px; border: 3px dashed #22c55e; background: rgba(34, 197, 94, 0.1); padding: 18px; border-radius: 12px; text-align: center; }
+  .stamp-title { color: #4ade80; font-weight: 900; font-size: 19px; margin-bottom: 6px; }
+  .item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .item-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px; }
+  .tag { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .tag-wait { background: #854d0e; color: #fef08a; }
+  .tag-ok { background: #166534; color: #bbf7d0; }
+  .tag-no { background: #991b1b; color: #fecaca; }
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .admin-actions button { flex: 1; min-width: 140px; padding: 9px; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; color: #fff; font-size: 13px; }
+  .act-ok { background: #16a34a; }
+  .act-no { background: #dc2626; }
+  .act-30 { background: #d97706; }
+  .act-del { background: #475569; }
+  footer { text-align: center; padding: 16px; font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge52">52</div>
+  <div>
+    <h1>Министерство Жалоб Государства «Зона 52»</h1>
+    <p id="subTitle">Официальная приёмная граждан и подача апелляций на разблокировку</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ГРАЖДАНСКАЯ СТРАНИЦА (ОТКРЫВАЕТСЯ ПО ОБЫЧНОЙ ССЫЛКЕ) -->
+  <div id="citizenView" class="card">
+    <h2>Подать жалобу / апелляцию на разбан</h2>
+    <div class="notice">
+      Внимание! Все обращения регистрируются в едином сервере Государства «Зона 52». Стандартный срок рассмотрения жалобы Министерством составляет <b>30 рабочих лет</b>.
+    </div>
+
+    <label>Выберите Ваш аккаунт из реестра заблокированных:</label>
+    <select id="accSelect" onchange="toggleCustomName()">
+      <option value="Роман Узденов (Бан: 15–40 лет | Госдума)">Роман Узденов (Бан: 15–40 лет | Госдума)</option>
+      <option value="Мария Овчинникова (Бан: 3 дня | Повышенная тревога)">Мария Овчинникова (Бан: 3 дня | Повышенная тревога)</option>
+      <option value="custom">Другой гражданин (указать вручную)...</option>
+    </select>
+
+    <div id="customNameWrap" class="hidden">
+      <label>Введите Ваше Имя и Фамилию:</label>
+      <input type="text" id="customName" placeholder="Например: Иван Иванов">
+    </div>
+
+    <label>Площадка блокировки:</label>
+    <select id="platform">
+      <option value="Мессенджер MAX">Мессенджер MAX</option>
+      <option value="Roblox (Территория Зоны 52)">Roblox (Территория Зоны 52)</option>
+      <option value="Общий доступ Зоны 52">Общий доступ Зоны 52</option>
+    </select>
+
+    <label>Текст жалобы и объяснение причины разбана:</label>
+    <textarea id="reasonText" placeholder="Опишите подробно, почему Государственная Дума и Министерство жалоб должны пересмотреть Ваш бан..."></textarea>
+
+    <button class="btn" id="sendBtn" onclick="submitAppeal()">Отправить жалобу в Министерство</button>
+
+    <div id="successBox" class="stamp-box hidden">
+      <div class="stamp-title">✅ ПРИНЯТО КАНЦЕЛЯРИЕЙ ЗОНЫ 52</div>
+      <div id="ticketInfo" style="font-size:14px; color:#e2e8f0;"></div>
+      <div style="margin-top:8px; font-size:13px; color:#fde047;">Ожидайте ответа. Срок рассмотрения: <b>30 рабочих лет</b>.</div>
+      <button class="btn btn-sec" onclick="resetForm()">Подать ещё одно обращение</button>
+    </div>
+  </div>
+
+  <!-- СЕКРЕТНАЯ СТРАНИЦА ПЕРСОНАЛА (ТОЛЬКО ПО СПЕЦ-ССЫЛКЕ #staff-z52) -->
+  <div id="staffView" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+      <h2 style="margin:0;">🛡️ Закрытый реестр жалоб (Персонал / Госдума)</h2>
+      <button class="btn btn-sec" style="width:auto; margin:0; padding:8px 14px;" onclick="loadAppeals()">🔄 Обновить список</button>
+    </div>
+    <div id="appealsList">Загрузка обращений с сервера...</div>
+  </div>
+</div>
+
+<footer>Правительство Государства «Зона 52» • Единый портал Министерства Жалоб</footer>
+
+<script>
+  // Единый облачный канал синхронизации для одного HTML-файла
+  const CLOUD_URL = "https://kvdb.io/A52Zona52MinZhalob2026/appeals_list";
+  const STAFF_HASH = "#staff-z52";
+
+  function checkRoute() {
+    const isStaff = window.location.hash === STAFF_HASH;
+    document.getElementById("citizenView").classList.toggle("hidden", isStaff);
+    document.getElementById("staffView").classList.toggle("hidden", !isStaff);
+    document.getElementById("subTitle").textContent = isStaff
+      ? "ЗАКРЫТЫЙ КАБИНЕТ ГОСДУМЫ И ПЕРСОНАЛА ЗОНЫ 52"
+      : "Официальная приёмная граждан и подача апелляций на разблокировку";
+    if (isStaff) loadAppeals();
+  }
+
+  window.addEventListener("hashchange", checkRoute);
+  window.addEventListener("DOMContentLoaded", checkRoute);
+
+  function toggleCustomName() {
+    const val = document.getElementById("accSelect").value;
+    document.getElementById("customNameWrap").classList.toggle("hidden", val !== "custom");
+  }
+
+  async function fetchServerList() {
+    let local = [];
+    try { local = JSON.parse(localStorage.getItem("z52_appeals") || "[]"); } catch(e) {}
+    try {
+      const res = await fetch(CLOUD_URL);
+      if (res.ok) {
+        const remote = await res.json();
+        if (Array.isArray(remote)) {
+          localStorage.setItem("z52_appeals", JSON.stringify(remote));
+          return remote;
+        }
+      }
+    } catch(e) {}
+    return local;
+  }
+
+  async function saveServerList(list) {
+    localStorage.setItem("z52_appeals", JSON.stringify(list));
+    try {
+      await fetch(CLOUD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(list)
+      });
+    } catch(e) {}
+  }
+
+  async function submitAppeal() {
+    const sel = document.getElementById("accSelect").value;
+    const name = sel === "custom" ? document.getElementById("customName").value.trim() : sel;
+    const platform = document.getElementById("platform").value;
+    const text = document.getElementById("reasonText").value.trim();
+
+    if (!name || !text) {
+      alert("Пожалуйста, укажите Ваш аккаунт и напишите текст жалобы!");
+      return;
+    }
+
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.textContent = "Отправка на сервер Зоны 52...";
+
+    const ticketId = "Z52-" + Math.floor(100000 + Math.random() * 900000);
+    const now = new Date().toLocaleString("ru-RU");
+
+    const list = await fetchServerList();
+    list.unshift({
+      id: ticketId,
+      name: name,
+      platform: platform,
+      text: text,
+      date: now,
+      status: "На рассмотрении (30 рабочих лет)"
+    });
+    await saveServerList(list);
+
+    btn.disabled = false;
+    btn.textContent = "Отправить жалобу в Министерство";
+    document.getElementById("ticketInfo").innerHTML = `Номер Вашего дела: <b>${ticketId}</b><br>Заявитель: <b>${name}</b>`;
+    document.getElementById("successBox").classList.remove("hidden");
+  }
+
+  function resetForm() {
+    document.getElementById("reasonText").value = "";
+    document.getElementById("successBox").classList.add("hidden");
+  }
+
+  async function loadAppeals() {
+    const box = document.getElementById("appealsList");
+    box.innerHTML = "Загрузка обращений с сервера...";
+    const list = await fetchServerList();
+
+    if (!list.length) {
+      box.innerHTML = "<p style='color:#94a3b8;'>Поступивших жалоб пока нет.</p>";
+      return;
+    }
+
+    box.innerHTML = list.map((item, idx) => {
+      let tagClass = "tag-wait";
+      if (item.status.includes("ОДОБРЕН")) tagClass = "tag-ok";
+      if (item.status.includes("ОТКЛОНЕНА")) tagClass = "tag-no";
+      return `
+        <div class="item">
+          <div class="item-head">
+            <div><b style="color:#fde047;">${item.id}</b> • <b>${item.name}</b></div>
+            <span class="tag ${tagClass}">${item.status}</span>
+          </div>
+          <div style="font-size:13px; color:#94a3b8; margin-bottom:8px;">Площадка: ${item.platform} | Дата: ${item.date}</div>
+          <div style="background:#1e293b; padding:10px; border-radius:6px; font-size:14px; white-space:pre-wrap;">${item.text}</div>
+          <div class="admin-actions">
+            <button class="act-ok" onclick="setStatus(${idx}, '✅ РАЗБАН ОДОБРЕН')">✅ Одобрить разбан</button>
+            <button class="act-no" onclick="setStatus(${idx}, '⛔ ЖАЛОБА ОТКЛОНЕНА')">⛔ Отклонить</button>
+            <button class="act-30" onclick="setStatus(${idx}, '⏳ ОСТАВЛЕНО НА 30 ЛЕТ')">⏳ На 30 лет</button>
+            <button class="act-del" onclick="deleteItem(${idx})">🗑️ Удалить</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function setStatus(idx, newStatus) {
+    const list = await fetchServerList();
+    if (list[idx]) {
+      list[idx].status = newStatus;
+      await saveServerList(list);
+      loadAppeals();
+    }
+  }
+
+  async function deleteItem(idx) {
+    const list = await fetchServerList();
+    list.splice(idx, 1);
+    await saveServerList(list);
+    loadAppeals();
+  }
+</script>
+</body>
+</html>
